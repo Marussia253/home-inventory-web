@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Домашние запасы</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><svg
+            viewBox="0 0 32 32"
+            width="32"
+            fill="none"
+            stroke="#ffd7df"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M4 13 16 3l12 10v15H4zM10 15h12v4H10zM11 19v6h10v-6"
+            /></svg
+          >Моя кладовая</strong
+        >
+        <button id="settings">
+          <i></i><span id="status">Адрес сервера</span> ⚙
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar hero">
+        <div>
+          <h1>Домашние запасы</h1>
+          <p>Следите за остатками и сроками годности, планируйте покупки.</p>
+        </div>
+        <button id="add" disabled>＋ Добавить продукт</button>
+      </div>
+      <div id="stats"></div>
+      <div class="bar">
+        <nav>
+          <button id="all" aria-pressed="true">Все продукты</button
+          ><button id="buy" aria-pressed="false">Список покупок</button>
+        </nav>
+        <button class="sub" id="refresh" aria-label="Обновить список">
+          ↻ Обновить
+        </button>
+      </div>
+      <section id="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Поиск по названию"
+          aria-label="Поиск по названию"
+        />
+        <select id="category" aria-label="Категория">
+          <option value="">Все категории</option>
+        </select>
+        <select id="state" aria-label="Состояние">
+          <option value="">Все состояния</option>
+          <option value="low">Нужно докупить</option>
+          <option value="soon">Срок до 3 дней</option>
+          <option value="expired">Просрочено</option>
+          <option value="ok">В порядке</option>
+        </select>
+      </section>
+      <p id="notice" role="status"></p>
+      <div id="list"></div>
+    </main>
+    <dialog id="connection">
+      <form id="connect">
+        <h2>Подключение к серверу</h2>
+        <p>
+          Укажите адрес API домашних запасов. Он сохранится в этом браузере.
+        </p>
+        <label
+          >Адрес сервера<input
+            name="address"
+            required
+            value="http://localhost:8000"
+            autocomplete="url"
+        /></label>
+        <small>Для локального запуска оставьте предложенный адрес.</small>
+        <div class="error" role="alert"></div>
+        <footer>
+          <button type="button" class="sub cancel">Закрыть</button
+          ><button>Подключиться</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="editor">
+      <form id="product">
+        <h2 id="title"></h2>
+        <label
+          >Название<input
+            name="name"
+            required
+            maxlength="80"
+            placeholder="Например, молоко"
+        /></label>
+        <label
+          >Категория<input
+            name="category"
+            list="suggest"
+            required
+            maxlength="80"
+            placeholder="Выберите или введите свою"
+        /></label>
+        <datalist id="suggest"></datalist>
+        <div class="pair">
+          <label
+            >Количество<input
+              name="quantity"
+              required
+              type="number"
+              step=".001"
+              min="0"
+              max="1000000"
+          /></label>
+          <label
+            >Единица<input
+              name="unit"
+              list="units"
+              required
+              maxlength="80"
+              value="шт"
+          /></label>
+          <datalist id="units">
+            <option>шт</option>
+            <option>л</option>
+            <option>кг</option>
+            <option>г</option>
+            <option>мл</option>
+          </datalist>
+          <label
+            >Минимум<input
+              name="minimum"
+              required
+              type="number"
+              min="0"
+              step=".001"
+              max="1000000"
+              value="0"
+          /></label>
+          <label
+            >Годен до<input name="expiry" type="date" max="9999-12-31"
+          /></label>
+        </div>
+        <small>Дата необязательна. Срок проверяется по UTC.</small>
+        <div class="error" role="alert"></div>
+        <footer>
+          <button type="button" class="sub cancel">Отмена</button
+          ><button>Сохранить</button>
+        </footer>
+      </form>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
