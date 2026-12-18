@@ -37,3 +37,7 @@ npm run dev
 Откройте http://localhost:5173/home-inventory-web/. Для проверки dist остановите dev и выполните `npm run preview`, затем откройте http://localhost:4173/home-inventory-web/. Порты должны быть свободны для соответствия CORS. Vite задаёт путь репозитория через base в vite.config.js.
 
 В src/core.js находятся запросы и фильтры, в src/main.js обработчики форм, в src/style.css адаптивное оформление. Vitest проверяет логику в src/core.test.js. ESLint читает eslint.config.js. В .github/workflows/ci.yml матрица запускает две независимые проверки PR и main. После обеих в main собирается dist и публикуется через Pages. В Settings → Pages выберите GitHub Actions и укажите ссылку на сайт в About. Поле private в package.json защищает от случайного npm publish и не управляет видимостью GitHub.
+
+## Проверка результата
+
+Добавьте рис с остатком 1 кг и минимумом 2 кг. В покупках появится 1 кг риса. Нажмите плюс, и рис исчезнет из покупок. Обновите страницу и убедитесь, что приложение подключилось без повторного ввода адреса.
